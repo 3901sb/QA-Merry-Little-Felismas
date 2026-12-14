@@ -2379,3 +2379,46 @@ body {
 .ps .kk-bubble.kk-pic-wrap{padding:0;overflow:hidden;border-radius:13px;background:#fff;line-height:0}
 .ps .kk-pic-b{display:block;padding:0}
 .ps .kk-pic{display:block;width:200px;max-width:100%;height:auto}
+.ps .kk-compose.kk-ro{justify-content:center;align-items:center;color:#8e8e93;font-size:13px;text-align:center}
+.ps img{-webkit-user-drag:none}
+.ps .tel{background:#000;color:#fff}
+.ps .tel-top,.ps .tel-dh{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.ps .tel-dh{padding-left:6px}
+.ps .tel-top>button,.ps .tel-dh>button{color:#0a84ff;font-size:17px;display:flex;align-items:center}
+.ps .tel-top>span{width:34px}
+.ps .tel-seg{display:flex;background:#1c1c1e;border-radius:9px;padding:2px}
+.ps .tel-seg button{min-width:76px;padding:5px 12px;border-radius:7px;font-size:13px;font-weight:600;color:#fff}
+.ps .tel-seg button.on{background:#636366}
+.ps .tel-h1{font-size:34px;font-weight:700;padding:2px 16px 6px}
+.ps .tel-row{display:flex;align-items:stretch;width:100%;text-align:left}
+.ps .tel-oi{width:30px;flex:none;display:grid;place-items:center;color:#8e8e93}
+.ps .tel-body{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 14px 8px 0;border-bottom:.5px solid #38383a}
+.ps .tel-row:last-child .tel-body{border-bottom:0}
+.ps .tel-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ps .tel-mid b{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps .tel .miss{color:#ff453a}
+.ps .tel-mid small{font-size:14px;color:#8e8e93}
+.ps .tel-when{font-size:15px;color:#8e8e93;white-space:nowrap}
+.ps .tel-i{color:#0a84ff;display:grid}
+.ps .tel-tabs{flex:none;display:flex;padding:7px 2px calc(var(--bot) + 2px);border-top:.5px solid #2c2c2e;background:#111}
+.ps .tel-tabs>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8e8e93}
+.ps .tel-tabs small{font-size:10px;font-weight:500;white-space:nowrap}
+.ps .tel-tabs .on{color:#0a84ff}
+.ps .tel-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 18px}
+.ps .tel-av{width:96px;height:96px;border-radius:50%;object-fit:cover;background:linear-gradient(#a5aab5,#7d828f);display:grid;place-items:center;font-size:42px;font-weight:600;color:#fff}
+.ps .tel-hero b{font-size:28px;font-weight:600}
+.ps .tel-acts{display:flex;gap:8px;padding:0 16px 16px}
+.ps .tel-acts button{flex:1;background:#1c1c1e;border-radius:10px;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#0a84ff;font-size:11px}
+.ps .tel-card{margin:0 16px 16px;background:#1c1c1e;border-radius:10px;padding:11px 14px}
+.ps .tel-cd{font-size:15px;font-weight:600;padding-bottom:6px}
+.ps .tel-cr{display:flex;gap:12px;font-size:15px;padding:4px 0;line-height:1.3}
+.ps .tel-cr>span:first-child{width:84px;flex:none}
+.ps .tel-cr>span:last-child{display:flex;flex-direction:column}
+.ps .tel-cr b{font-weight:500}
+.ps .tel-cr small{color:#8e8e93;font-size:14px}
+.ps .tel-num{display:flex;flex-direction:column;gap:2px}
+.ps .tel-num small{font-size:13px}
+.ps .tel-num span{color:#0a84ff;font-size:17px}
+.ps .tel-links{padding:0 0 0 14px}
+.ps .tel-links button{display:block;width:100%;text-align:left;color:#0a84ff;font-size:17px;padding:11px 14px 11px 0;border-bottom:.5px solid #38383a}
+.ps .tel-links button:last-child{border-bottom:0}

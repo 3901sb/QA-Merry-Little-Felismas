@@ -61,11 +61,27 @@ const CFG = {
       date: "오늘",
     },
   ],
+  phone: {
+    contacts: [
+      { id: "ppini", name: { ko: "삐니", th: "ปินี่", en: "Bbini" }, label: "휴대전화" },
+    ],
+    recents: [
+      { id: "ppini", type: "in", day: "오늘", time: "오후 10:21", dur: 724 },
+      { id: "ppini", type: "out", day: "오늘", time: "오후 7:46", dur: 312 },
+      { id: "ppini", type: "missed", day: "오늘", time: "오후 7:41" },
+      { id: "ppini", type: "missed", day: "오늘", time: "오후 7:38" },
+      { id: "ppini", type: "in", day: "어제", time: "오후 11:58", dur: 2835 },
+      { id: "ppini", type: "missed", day: "토요일", time: "오후 6:20" },
+      { id: "ppini", type: "in", day: "토요일", time: "오전 1:07", dur: 1504 },
+      { id: "ppini", type: "out", day: "목요일", time: "오후 9:15", dur: 418 },
+    ],
+  },
   kakao: {
     friends: [
       {
         id: "mistletoe", name: "Felismas Q&A", status: "@3901Mistletoe", avatar: "./assets/images/058-mistletoe.png", unread: 1,
         notify: true,
+        readOnly: true,
         typing: true,
         autoReply: [
           { th: "ได้รับข้อความแล้วค่ะ แอดมินกำลังเช็กให้นะคะ 🎄", ko: "메시지 잘 받았어요! 확인하고 답변드릴게요 🎄", en: "Got your message! We're checking and will reply soon 🎄" },
@@ -73,7 +89,18 @@ const CFG = {
           { th: "ขอบคุณที่ทักมานะคะ แล้วเจอกันที่งานค่ะ 💚", ko: "문의 감사해요, 행사에서 만나요 💚", en: "Thanks for reaching out, see you at the event 💚" },
         ],
       },
-      { id: "wonbin", name: { ko: "원빈", th: "วอนบิน", en: "Wonbin" }, account: "alzdsbc", status: "", unread: 2 },
+      {
+        id: "wonbin", name: { ko: "원빈", th: "วอนบิน", en: "Wonbin" }, account: "alzdsbc", status: "", unread: 2,
+        maxSend: 2,
+        autoPhotos: [
+          "./assets/images/061-wonbin.jpg",
+          "./assets/images/062-wonbin.jpg",
+          "./assets/images/063-wonbin.jpg",
+          "./assets/images/064-wonbin.jpg",
+          "./assets/images/065-wonbin.jpg",
+          "./assets/images/066-wonbin.jpg",
+        ],
+      },
 
       { id: "woojun", hidden: true, name: { ko: "우준영", th: "อูจุนยอง", en: "Woo Junyoung" }, avatar: "", status: "", unread: 0 },
       { id: "kimwon", hidden: true, name: { ko: "김원아", th: "คิมวอนอา", en: "Kim Wona" }, avatar: "", status: "", unread: 4, time: "11월 10일", last: { ko: "아주 그냥 소울메이트 납셨어 둘이", th: "สองคนนี้นี่โซลเมตกันชัด ๆ", en: "You two are total soulmates" } },
@@ -109,7 +136,11 @@ const CFG = {
         { from: "them", text: { th: "- MRT : สามารถลงที่สถานีวัดมังกร ทางออก 1 แล้วเดินต่อ 350 ม. ประมาณ 5 นาทีค่ะ\n- รถโดยสารสาธารณะ: สามารถนั่งมาลงแถววัดมังกร / เยาวราชได้ หลัก ๆ จะมีสาย 529 204", ko: "- MRT: 왓망꼰역 1번 출구로 나와서 350m 정도, 도보 약 5분이에요\n- 버스: 왓망꼰 / 야오와랏 근처에서 내리시면 돼요. 주로 529번, 204번이 다녀요", en: "- MRT: Get off at Wat Mangkon station, Exit 1, then walk about 350 m (around 5 minutes)\n- Bus: Get off around Wat Mangkon / Yaowarat, mainly routes 529 and 204" }, time: "오후 2:10" },
         { from: "me", text: { th: "หากเดินทางมาโดยรถยนต์ส่วนตัว สถานที่จัดมีที่จอดรถไหมคะ?", ko: "자가용으로 오면 주차할 곳이 있나요?", en: "If I come by car, is there parking at the venue?" }, time: "오후 2:10" },
         { from: "them", text: { th: "สามารถจอดรถได้ที่วัดพลับพลาชัย จะมีอัตราค่าบริการ ชั่วโมงแรก 30 และชั่วโมงต่อไป 20 บาทค่ะ", ko: "왓플랍플라차이(Wat Phlapphla Chai)에 주차하실 수 있어요. 요금은 첫 1시간 30바트, 이후 1시간마다 20바트예요", en: "You can park at Wat Phlapphla Chai. It's 30 THB for the first hour and 20 THB for each hour after" }, time: "오후 2:11" },
-        { from: "them", img: "./assets/images/060-sanset-map.webp", time: "오후 2:11" },
+        { from: "me", text: { th: "จำกัดจำนวน set ต่อคนไหม?", ko: "1인당 세트 구매 수량 제한이 있나요?", en: "Is there a limit on sets per person?" }, time: "오후 2:12" },
+        { from: "them", text: { th: "ขอจำกัดจำนวนไว้ท่านละ 1 เซต / ออเดอร์ (ในกรณีที่สั่ง large set) เนื่องจากขนมและ giveaway set มีจำนวนจำกัดค่ะ", ko: "디저트와 기브어웨이 세트 수량이 한정되어 있어서, 1인당 1세트 / 주문 1건으로 제한하고 있어요 (Large Set 주문 시)", en: "We're limiting it to 1 set per person / order (for Large Set orders), since the desserts and giveaway sets are limited" }, time: "오후 2:13" },
+        { from: "me", text: { th: "โพลารอยด์ 1 คนถ่ายได้กี่ใบ?", ko: "폴라로이드는 1인당 몇 장까지 찍을 수 있나요?", en: "How many polaroids can one person take?" }, time: "오후 2:13" },
+        { from: "them", text: { th: "ไม่เกินท่านละ 2 ใบค่ะ", ko: "1인당 최대 2장까지예요", en: "Up to 2 per person" }, time: "오후 2:14" },
+        { from: "them", img: "./assets/images/060-sanset-map.webp", time: "오후 2:14" },
       ],
 
       woojun: [

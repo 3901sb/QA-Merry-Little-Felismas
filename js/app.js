@@ -14,6 +14,7 @@ function mountPhone(root, initial) {
     kakaoBusy: {},
     kakaoTyping: {},
     kakaoRi: {},
+    kakaoPic: {},
     stack: [],
     story: null,
     seen: {},
@@ -39,6 +40,9 @@ function mountPhone(root, initial) {
     sx: {},
     sri: {},
     smo: null,
+    phF: "all",
+    phG: null,
+    phSeen: false,
     smty: null,
     zoom: null,
     auto: false,
@@ -321,7 +325,7 @@ function mountPhone(root, initial) {
   ">TALK</span>`,
     )}</div></div>
     <div class="pdots"><i class="on"></i><i></i></div>
-    <div class="dock">${ap(K("전화"), "#34c759", ic("phone", 32, 1.8, "currentColor"))}${(cfg.safari || {}).embed ? ap2("safari", "Safari", "#fff", `<span style="color:#0a84ff">${ic("compass", 38, 1.6)}</span>`) : ap("Safari", "#fff", `<span style="color:#0a84ff">${ic("compass", 38, 1.6)}</span>`)}${ap2("sms", K("메시지"), "#34c759", ic("comment", 32, 1.8, "currentColor"))}${ap(K("음악"), "linear-gradient(#fa5c7c,#fa233b)", ic("music", 30, 1.9))}</div><div class="hb"></div>`;
+    <div class="dock">${cfg.phone ? `<button class="app" data-a="phone"><span class="ia" style="background:#34c759">${ic("phone", 32, 1.8, "currentColor")}${phMissN() ? `<i class="bd">${phMissN()}</i>` : ""}</span><span class="al">${K("전화")}</span></button>` : ap(K("전화"), "#34c759", ic("phone", 32, 1.8, "currentColor"))}${(cfg.safari || {}).embed ? ap2("safari", "Safari", "#fff", `<span style="color:#0a84ff">${ic("compass", 38, 1.6)}</span>`) : ap("Safari", "#fff", `<span style="color:#0a84ff">${ic("compass", 38, 1.6)}</span>`)}${ap2("sms", K("메시지"), "#34c759", ic("comment", 32, 1.8, "currentColor"))}${ap(K("음악"), "linear-gradient(#fa5c7c,#fa233b)", ic("music", 30, 1.9))}</div><div class="hb"></div>`;
   }
   const navbar = () => {
     const top = !S.stack.length,
@@ -567,6 +571,12 @@ function mountPhone(root, initial) {
     m.date ? { date: KT(m.date) } : { from: m.from, text: L(m.text), img: m.img, time: KT(m.time) };
   const kakaoCfgFriend = (id) =>
     ((cfg.kakao || {}).friends || []).find((x) => x.id === id) || {};
+  const kkCanSend = (id) => {
+    const f = kakaoCfgFriend(id);
+    if (f.readOnly) return false;
+    if (!f.maxSend) return true;
+    return (S.kakaoMsgs[id] || []).filter((m) => m.from === "me").length < f.maxSend;
+  };
   const kakaoRoomMsgs = (id) => {
     const c = kakaoChatOf(id),
       b = S.kakaoBase[id] != null ? S.kakaoBase[id] : kakaoCfgFriend(id).typing ? kkBase0(id) : null;
@@ -886,6 +896,7 @@ function kakaoNav(active) {
 
         </div>
 
+        ${!kkCanSend(f.id) ? `<div class="kk-compose kk-ro">${K("이 채팅방에서는 답장할 수 없어요")}</div>` : `
         <form class="kk-compose" id="kakaoForm">
           <button
             type="button"
@@ -911,6 +922,7 @@ function kakaoNav(active) {
             data-m="${K("미리보기에서는 사용할 수 없어요")}"
           >#</button>
         </form>
+        `}
 
         <div class="hb" data-a="home"></div>
       </div>
@@ -1156,6 +1168,94 @@ function kakaoNav(active) {
     }
     return `<div class="ap2 lt" style="background:#f2f2f7">${sb()}<div class="pg"><div class="ih"><span></span><span style="color:#d9a400;font-size:15px">${F.memosN(ms.length)}</span></div><div class="sc" style="padding:0 16px"><div style="font-size:32px;font-weight:700;margin:6px 0 12px">${K("메모")}</div><div style="background:#fff;border-radius:12px;overflow:hidden">${ms.map((m, k) => `<button data-a="mopen" data-i="${k}" style="display:block;width:100%;text-align:left;padding:10px 16px;border-bottom:.5px solid #e5e5ea;color:#111"><b style="font-size:16px;display:block">${esc(m.title || K("새로운 메모"))}</b><span style="font-size:14px;color:#8e8e93">${esc(m.date || KT("오늘"))} ${esc((m.body || K("추가 텍스트 없음")).slice(0, 24))}</span></button>`).join("")}</div></div><div style="display:flex;justify-content:flex-end;padding:8px 18px calc(var(--bot) + 6px)"><button data-a="mnew" style="color:#d9a400">${ic("edit", 28, 1.8)}</button></div></div><div class="hb" data-a="home" style="filter:invert(1)"></div></div>`;
   }
+  const phCfg = () => cfg.phone || {};
+  const phWho = (id) => (phCfg().contacts || []).find((c) => c.id === id) || { name: id };
+  const phGroups = () => {
+    const gs = [];
+    (phCfg().recents || []).forEach((r) => {
+      const g = gs[gs.length - 1];
+      if (g && g.id === r.id && g.day === r.day && g.type === r.type) g.items.push(r);
+      else gs.push({ id: r.id, day: r.day, type: r.type, items: [r] });
+    });
+    return gs;
+  };
+  const phMissN = () =>
+    S.phSeen ? 0 : (phCfg().recents || []).filter((r) => r.type === "missed" && r.day === "오늘").length;
+  const phDay = (d) => (/요일$/.test(d) ? K(d) : KT(d));
+  const phWhen = (g) => (g.day === "오늘" ? KT(g.items[0].time) : phDay(g.day));
+  const phDur = (t) => {
+    const h = Math.floor(t / 3600),
+      m = Math.floor((t % 3600) / 60),
+      x = t % 60;
+    const u = { ko: ["시간", "분", "초", ""], th: [" ชั่วโมง", " นาที", " วินาที", " "], en: [" hr", " min", " sec", " "] }[LANG] || ["h", "m", "s", " "];
+    const j = (a, ua, b, ub) => (a ? a + ua + (b ? " " + b + ub : "") : b + ub);
+    return h ? j(h, u[0], m, u[1]) : j(m, u[1], x, u[2]);
+  };
+  const phType = (r) =>
+    K(r.type === "missed" ? "부재중 전화" : r.type === "out" ? (r.dur ? "발신 전화" : "취소된 전화") : "수신 전화");
+  const PH = {
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
+    callout:
+      '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path fill="none" d="M14.5 3.5h6v6M20.5 3.5l-6.5 6.5"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    keypad:
+      '<circle cx="6" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="6" cy="11" r="1.6"/><circle cx="12" cy="11" r="1.6"/><circle cx="18" cy="11" r="1.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="18" cy="17" r="1.6"/><circle cx="12" cy="22" r="1.4"/>',
+    vm: '<circle cx="6.5" cy="12" r="3.8"/><circle cx="17.5" cy="12" r="3.8"/><path d="M6.5 15.8h11"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  };
+  const phIc = (n, sz, f) =>
+    `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="${f || "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PH[n] || P[n]}</svg>`;
+  function phone() {
+    const gs = phGroups(),
+      g = S.phG != null ? gs[S.phG] : null,
+      na = K("미리보기에서는 사용할 수 없어요");
+    if (g) {
+      const w = phWho(g.id),
+        nm = L(w.name) || "?";
+      const acts = [
+        ["comment", "메시지버튼", "none"],
+        ["phone", "전화버튼", "currentColor"],
+        ["video", "영상", "none"],
+        ["mail", "메일", "none"],
+      ];
+      return `<div class="ap2 tel">${sb()}<div class="pg">
+        <div class="tel-dh"><button data-a="ph-back">${ic("back", 26, 2.2)}<span>${K("최근 통화")}</span></button><button data-a="toast" data-m="${na}">${K("편집")}</button></div>
+        <div class="sc">
+          <div class="tel-hero">${w.avatar ? `<img class="tel-av" src="${esc(U(w.avatar))}" alt="">` : `<span class="tel-av">${esc(nm[0])}</span>`}<b>${esc(nm)}</b></div>
+          <div class="tel-acts">${acts.map(([i, t, f]) => `<button data-a="toast" data-m="${na}">${phIc(i, 22, f)}<span>${K(t)}</span></button>`).join("")}</div>
+          <div class="tel-card"><div class="tel-cd">${esc(phDay(g.day))}</div>${g.items
+            .map(
+              (r) =>
+                `<div class="tel-cr"><span>${esc(KT(r.time))}</span><span><b class="${r.type === "missed" ? "miss" : ""}">${phType(r)}</b>${r.dur ? `<small>${phDur(r.dur)}</small>` : ""}</span></div>`,
+            )
+            .join("")}</div>
+          ${w.number ? `<div class="tel-card tel-num"><small>${K("휴대전화")}</small><span>${esc(w.number)}</span></div>` : ""}
+          <div class="tel-card tel-links">${["메시지 보내기", "연락처 공유", "즐겨찾기에 추가"].map((t) => `<button data-a="toast" data-m="${na}">${K(t)}</button>`).join("")}</div>
+        </div></div><div class="hb" data-a="home"></div></div>`;
+    }
+    const f = S.phF || "all",
+      list = gs.map((x, i) => [x, i]).filter(([x]) => f !== "missed" || x.type === "missed");
+    const tabs = [
+      ["star", "즐겨찾기", "none"],
+      ["clock", "최근 통화", "none"],
+      ["user", "연락처", "none"],
+      ["keypad", "키패드", "currentColor"],
+      ["vm", "음성 사서함", "none"],
+    ];
+    return `<div class="ap2 tel">${sb()}<div class="pg">
+      <div class="tel-top"><button data-a="toast" data-m="${na}">${K("편집")}</button><div class="tel-seg">${["all", "missed"].map((k) => `<button class="${f === k ? "on" : ""}" data-a="ph-filter" data-f="${k}">${K(k === "all" ? "전체" : "부재중")}</button>`).join("")}</div><span></span></div>
+      <div class="sc"><div class="tel-h1">${K("최근 통화")}</div><div class="tel-list">${
+        list
+          .map(([x, i]) => {
+            const nm = L(phWho(x.id).name);
+            return `<button class="tel-row" data-a="ph-info" data-g="${i}"><span class="tel-oi">${x.type === "out" ? phIc("callout", 14, "currentColor") : ""}</span><span class="tel-body"><span class="tel-mid"><b class="${x.type === "missed" ? "miss" : ""}">${esc(nm)}${x.items.length > 1 ? ` (${x.items.length})` : ""}</b><small>${K(phWho(x.id).label || "휴대전화")}</small></span><span class="tel-when">${esc(phWhen(x))}</span><span class="tel-i">${phIc("info", 23)}</span></span></button>`;
+          })
+          .join("") || `<div class="endm">${K("부재중 전화 없음")}</div>`
+      }</div></div>
+      <div class="tel-tabs">${tabs.map(([i, t, fl]) => (i === "clock" ? `<span class="on">${phIc(i, 27, fl)}<small>${K(t)}</small></span>` : `<button data-a="toast" data-m="${na}">${phIc(i, 27, fl)}<small>${K(t)}</small></button>`)).join("")}</div>
+    </div><div class="hb" data-a="home"></div></div>`;
+  }
   function sms() {
     const cs = cfg.sms || [],
       c = cs.find((x) => x.id === S.smo);
@@ -1284,7 +1384,8 @@ function kakaoNav(active) {
       "|" +
       JSON.stringify(S.stack) +
       "|" +
-      (S.story ? S.story.id + S.story.i : "");
+      (S.story ? S.story.id + S.story.i : "") +
+      (S.screen === "phone" ? "|" + S.phG : "");
     const old = C.querySelector(".sc");
     if (old) S.scr[S.lastKey] = old.scrollTop;
     C.innerHTML =
@@ -1308,6 +1409,8 @@ function kakaoNav(active) {
                     ? safari()
                   : S.screen === "sms"
                     ? sms()
+                  : S.screen === "phone"
+                    ? phone()
                     : igRoot();
     if (S.zoom)
       C.insertAdjacentHTML(
@@ -1603,6 +1706,70 @@ function kakaoNav(active) {
     setTimeout(() => h.remove(), 900);
   }
 
+  let dragS = null,
+    dragEat = false;
+  const canScroll = (el, ax) => {
+    const st = getComputedStyle(el);
+    return ax === "y"
+      ? /(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1
+      : /(auto|scroll)/.test(st.overflowX) && el.scrollWidth > el.clientWidth + 1;
+  };
+  const scroller = (t, ax) => {
+    for (let el = t; el && el !== root; el = el.parentElement) if (canScroll(el, ax)) return el;
+    return null;
+  };
+  root.addEventListener("dragstart", (e) => e.preventDefault());
+  root.addEventListener("pointerdown", (e) => {
+    dragEat = false;
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    if (e.target.closest("input, textarea, .hb, iframe, video")) return;
+    dragS = { t: e.target, x: e.clientX, y: e.clientY, el: null, ax: null, id: e.pointerId };
+  });
+  window.addEventListener("pointermove", (e) => {
+    const d = dragS;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x,
+      dy = e.clientY - d.y;
+    if (!d.el) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      d.ax = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      d.el = scroller(d.t, d.ax);
+      if (!d.el) return void (dragS = null);
+      const r = d.el.getBoundingClientRect();
+      d.k = d.ax === "y" ? r.height / d.el.offsetHeight || 1 : r.width / d.el.offsetWidth || 1;
+      d.s0 = d.ax === "y" ? d.el.scrollTop : d.el.scrollLeft;
+      d.snap = d.el.style.scrollSnapType;
+      d.el.style.scrollSnapType = "none";
+      d.el.style.scrollBehavior = "auto";
+    }
+    if (d.ax === "y") d.el.scrollTop = d.s0 - dy / d.k;
+    else d.el.scrollLeft = d.s0 - dx / d.k;
+  });
+  window.addEventListener("pointerup", () => {
+    const d = dragS;
+    dragS = null;
+    if (!d || !d.el) return;
+    dragEat = true;
+    const el = d.el;
+    el.style.scrollSnapType = d.snap;
+    if (d.ax === "x" && getComputedStyle(el).scrollSnapType.includes("x")) {
+      const w = el.clientWidth,
+        i = Math.round(el.scrollLeft / w);
+      el.scrollTo({ left: i * w, behavior: "smooth" });
+    }
+    el.style.scrollBehavior = "";
+    el.dispatchEvent(new Event("scroll"));
+  });
+  root.addEventListener(
+    "click",
+    (e) => {
+      if (!dragEat) return;
+      dragEat = false;
+      e.stopPropagation();
+      e.preventDefault();
+    },
+    true,
+  );
   root.addEventListener("click", (e) => {
     const pi = e.target.closest(".pimg");
     if (pi) {
@@ -1782,6 +1949,20 @@ function kakaoNav(active) {
       setLangSaved(a === "set-lang" ? d.l : LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length]);
       S.mem = null;
       render();
+    } else if (a === "phone") {
+      S.screen = "phone";
+      S.phG = null;
+      S.phSeen = true;
+      render();
+    } else if (a === "ph-filter") {
+      S.phF = d.f;
+      render();
+    } else if (a === "ph-info") {
+      S.phG = +d.g;
+      render();
+    } else if (a === "ph-back") {
+      S.phG = null;
+      render();
     } else if (a === "gal" || a === "memo" || a === "sms" || a === "settings") {
       S.screen = a;
       S.mm = null;
@@ -1863,7 +2044,7 @@ function kakaoNav(active) {
     } else if (f.id === "kakaoForm") {
       const i = f.querySelector("#kakaoInput"),
         v = i.value.trim();
-      if (!v || !S.kakaoChat) return;
+      if (!v || !S.kakaoChat || !kkCanSend(S.kakaoChat)) return;
       (S.kakaoMsgs[S.kakaoChat] = S.kakaoMsgs[S.kakaoChat] || []).push({
         from: "me",
         text: v,
@@ -1874,11 +2055,21 @@ function kakaoNav(active) {
       const ks = C.querySelector(".kk-room-scroll");
       if (ks) ks.scrollTop = ks.scrollHeight;
       const kid = S.kakaoChat,
-        rs = kakaoCfgFriend(kid).autoReply || [];
-      if (rs.length && !(S.kakaoQ[kid] || []).some((m) => m.from === "them")) {
-        const n = S.kakaoRi[kid] || 0;
-        S.kakaoRi[kid] = n + 1;
-        kkPlay(kid, [{ from: "them", text: rs[Math.min(n, rs.length - 1)] }]);
+        kf = kakaoCfgFriend(kid),
+        rs = kf.autoReply || [],
+        ps = kf.autoPhotos || [];
+      if ((rs.length || ps.length) && !(S.kakaoQ[kid] || []).some((m) => m.from === "them")) {
+        if (ps.length) {
+          const prev = S.kakaoPic[kid];
+          let img = ps[Math.floor(Math.random() * ps.length)];
+          if (ps.length > 1) while (img === prev) img = ps[Math.floor(Math.random() * ps.length)];
+          S.kakaoPic[kid] = img;
+          kkPlay(kid, [{ from: "them", img }]);
+        } else {
+          const n = S.kakaoRi[kid] || 0;
+          S.kakaoRi[kid] = n + 1;
+          kkPlay(kid, [{ from: "them", text: rs[Math.min(n, rs.length - 1)] }]);
+        }
       }
     } else if (f.id === "sf2") {
       const i = f.querySelector("#si"),
