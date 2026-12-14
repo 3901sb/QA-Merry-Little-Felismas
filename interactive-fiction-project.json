@@ -1,0 +1,321 @@
+{
+  "passcode": "3901",
+  "time": "23:47",
+  "font": "-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif",
+  "wallpaper": "./assets/images/001-wallpaper.jpg",
+  "notifyOn": true,
+  "autoSec": 8,
+  "explore": [],
+  "gallery": [
+    "./assets/images/002-gallery.jpg",
+    "./assets/images/003-gallery.jpg",
+    "./assets/images/004-gallery.jpg",
+    "./assets/images/005-gallery.jpg",
+    "./assets/images/006-gallery.jpg",
+    "./assets/images/007-gallery.jpg",
+    "./assets/images/008-gallery.jpg",
+    "./assets/images/009-gallery.jpg",
+    "./assets/images/010-gallery.jpg",
+    "./assets/images/011-gallery.jpg"
+  ],
+  "memos": [
+    {
+      "title": "할 일",
+      "body": "- 내일 약속\n- 장보기",
+      "date": "오늘"
+    }
+  ],
+  "sms": [
+    {
+      "id": "s1",
+      "name": "엄마",
+      "date": "오늘",
+      "time": "오후 6:20",
+      "thread": "2026-10-23 18:20 | 밥 먹었니?\n>2026-10-23 18:28 | 네 먹었어요",
+      "reply": "2026-10-23 18:33 | 일찍 들어와"
+    }
+  ],
+  "me": {
+    "id": "me",
+    "username": "BlackShadow39",
+    "name": "BlackShadow39",
+    "bio": "@WoNBinc4t",
+    "avatar": "./assets/images/012-avatar.jpg",
+    "note": "",
+    "stories": [
+      "./assets/images/013-stories.jpg"
+    ],
+    "posts": [
+      {
+        "imgs": [
+          "./assets/images/014-imgs.jpg",
+          "./assets/images/015-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "19",
+        "comments": "",
+        "ago": "어제"
+      },
+      {
+        "imgs": [
+          "./assets/images/016-imgs.jpg",
+          "./assets/images/017-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "19",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/018-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "19",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/019-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "19",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/020-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "19",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/021-imgs.jpg",
+          "./assets/images/022-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "10",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/023-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "10",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/024-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "10",
+        "comments": 0,
+        "ago": "3시간 전"
+      },
+      {
+        "imgs": [
+          "./assets/images/025-imgs.jpg"
+        ],
+        "caption": "",
+        "likes": "10",
+        "comments": 0,
+        "ago": "3시간 전"
+      }
+    ],
+    "followers": "19",
+    "following": "10"
+  },
+  "accounts": [
+    {
+      "id": "ay0wrun",
+      "username": "antinitonny",
+      "name": "antinitonny",
+      "bio": "",
+      "avatar": "./assets/images/026-avatar.jpg",
+      "note": "오늘 뭐 하지",
+      "stories": [],
+      "posts": [
+        {
+          "imgs": [
+            "./assets/images/027-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": "",
+          "ago": "2시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/028-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "20",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/029-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        }
+      ],
+      "dm": "2026-10-23 21:10 | 오늘 뭐 해?\n>2026-10-23 21:12 | 그냥 쉬는 중\n2026-10-23 21:18 | 그럼 이따 통화할래?",
+      "replyText": "2026-10-23 21:20 | ㅋㅋㅋ 진짜?\n2026-10-23 21:25 | 그래 그럼\n>2026-10-23 21:30 | ㅇㅋ 이따 봐",
+      "dmAgo": "1분",
+      "autoDm": "2026-10-23 21:40 | 지금 통화 돼?\n2026-10-23 21:45 | 답장 좀 해줘 ㅠㅠ",
+      "dmDate": "오늘",
+      "dmTime": ""
+    },
+    {
+      "id": "a2y81at",
+      "username": "zzangchan",
+      "name": "zzangchan",
+      "bio": "",
+      "avatar": "./assets/images/030-avatar.jpg",
+      "note": "",
+      "stories": [],
+      "posts": [
+        {
+          "imgs": [
+            "./assets/images/031-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": "",
+          "ago": "5시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/032-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/033-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        }
+      ],
+      "dm": "2026-10-22 19:00 | 내일 봐!",
+      "replyText": "2026-10-22 19:05 | ㅇㅇ 내일 보자\n2026-10-22 19:10 | 일찍 와라 ㅋㅋ",
+      "dmAgo": "3시간"
+    },
+    {
+      "id": "alzdsbc",
+      "username": "WoNBinc4t",
+      "name": "WoNBinc4t",
+      "bio": "🙄 BlackShadow39",
+      "note": "",
+      "avatar": "./assets/images/034-avatar.jpg",
+      "stories": [
+        "./assets/images/035-stories.jpg"
+      ],
+      "posts": [
+        {
+          "imgs": [
+            "./assets/images/036-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/037-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/038-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/039-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/040-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "20",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/041-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/042-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "20",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/043-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        },
+        {
+          "imgs": [
+            "./assets/images/044-imgs.jpg"
+          ],
+          "caption": "",
+          "likes": "23",
+          "comments": 0,
+          "ago": "3시간 전"
+        }
+      ],
+      "dm": "2026-10-23 18:00 | 안녕!",
+      "replyText": "2026-10-23 18:10 | ㅋㅋ 그러게",
+      "dmAgo": "방금"
+    }
+  ]
+}
